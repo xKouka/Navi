@@ -14,19 +14,19 @@ const P = (codigo, categoria, descripcion, color, costo, precio, stockInicial) =
   codigo, categoria, descripcion, color, material: "Acero", proveedor: PROV, costo, precio, stockInicial, stockMinimo: null, foto: null, activo: true,
 });
 const productos = [
-  P("NAV-COL-001", "COLLAR", "Collar luna", "Dorado", 2.6, 6, 2),
-  P("NAV-COL-002", "COLLAR", "Collar perla", "Plateado", 2.6, 6, 2),
-  P("NAV-COL-003", "COLLAR", "Collar trébol", "Dorado", 3, 7, 1),
-  P("NAV-COL-004", "COLLAR", "Collar corazón", "Dorado", 2.6, 6, 3),
-  P("NAV-ANI-001", "ANILLO", "Anillo trenzado", "Dorado", 1.5, 4, 3),
-  P("NAV-ANI-002", "ANILLO", "Anillo ola", "Plateado", 1.5, 4, 2),
-  P("NAV-ANI-003", "ANILLO", "Anillo piedra", "Dorado", 1.8, 4.5, 2),
-  P("NAV-ANI-004", "ANILLO", "Anillo doble", "Plateado", 1.5, 4, 1),
-  P("NAV-ANI-005", "ANILLO", "Anillo flor", "Dorado", 1.2, 3.5, 4),
-  P("NAV-ARE-001", "ARETES", "Aretes aro", "Dorado", 1, 2.5, 4),
-  P("NAV-ARE-002", "ARETES", "Aretes gota", "Plateado", 1.2, 3, 3),
-  P("NAV-PUL-001", "PULSERA", "Pulsera eslabón", "Dorado", 2, 5, 2),
-  P("NAV-JUE-001", "JUEGO", "Juego estrella", "Dorado", 2.6, 6, 1),
+  P("NAV-COL-001", "COLLAR", "Luna", "Dorado", 2.6, 6, 2),
+  P("NAV-COL-002", "COLLAR", "Perla", "Plateado", 2.6, 6, 2),
+  P("NAV-COL-003", "COLLAR", "Trébol", "Dorado", 3, 7, 1),
+  P("NAV-COL-004", "COLLAR", "Corazón", "Dorado", 2.6, 6, 3),
+  P("NAV-ANI-001", "ANILLOS", "Trenzado", "Dorado", 1.5, 4, 3),
+  P("NAV-ANI-002", "ANILLOS", "Ola", "Plateado", 1.5, 4, 2),
+  P("NAV-ANI-003", "ANILLOS", "Piedra", "Dorado", 1.8, 4.5, 2),
+  P("NAV-ANI-004", "ANILLOS", "Doble", "Plateado", 1.5, 4, 1),
+  P("NAV-ANI-005", "ANILLOS", "Flor", "Dorado", 1.2, 3.5, 4),
+  P("NAV-ARE-001", "ARETES", "Aro", "Dorado", 1, 2.5, 4),
+  P("NAV-ARE-002", "ARETES", "Gota", "Plateado", 1.2, 3, 3),
+  P("NAV-PUL-001", "PULSERAS", "Eslabón", "Dorado", 2, 5, 2),
+  P("NAV-JUE-001", "JUEGO", "Estrella", "Dorado", 2.6, 6, 1),
 ];
 const prod = Object.fromEntries(productos.map((p) => [p.codigo, p]));
 

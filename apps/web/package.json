@@ -13,6 +13,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "@navi/core": "*",
+    "@navi/datos": "*",
     "@supabase/supabase-js": "^2"
   },
   "devDependencies": {

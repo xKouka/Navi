@@ -3,7 +3,7 @@
   {
    "codigo": "NAV-COL-001",
    "categoria": "COLLAR",
-   "descripcion": "Collar luna",
+   "descripcion": "Luna",
    "color": "Dorado",
    "material": "Acero",
    "proveedor": "Proveedor Demo",
@@ -17,7 +17,7 @@
   {
    "codigo": "NAV-COL-002",
    "categoria": "COLLAR",
-   "descripcion": "Collar perla",
+   "descripcion": "Perla",
    "color": "Plateado",
    "material": "Acero",
    "proveedor": "Proveedor Demo",
@@ -31,7 +31,7 @@
   {
    "codigo": "NAV-COL-003",
    "categoria": "COLLAR",
-   "descripcion": "Collar trébol",
+   "descripcion": "Trébol",
    "color": "Dorado",
    "material": "Acero",
    "proveedor": "Proveedor Demo",
@@ -45,7 +45,7 @@
   {
    "codigo": "NAV-COL-004",
    "categoria": "COLLAR",
-   "descripcion": "Collar corazón",
+   "descripcion": "Corazón",
    "color": "Dorado",
    "material": "Acero",
    "proveedor": "Proveedor Demo",
@@ -58,8 +58,8 @@
   },
   {
    "codigo": "NAV-ANI-001",
-   "categoria": "ANILLO",
-   "descripcion": "Anillo trenzado",
+   "categoria": "ANILLOS",
+   "descripcion": "Trenzado",
    "color": "Dorado",
    "material": "Acero",
    "proveedor": "Proveedor Demo",
@@ -72,8 +72,8 @@
   },
   {
    "codigo": "NAV-ANI-002",
-   "categoria": "ANILLO",
-   "descripcion": "Anillo ola",
+   "categoria": "ANILLOS",
+   "descripcion": "Ola",
    "color": "Plateado",
    "material": "Acero",
    "proveedor": "Proveedor Demo",
@@ -86,8 +86,8 @@
   },
   {
    "codigo": "NAV-ANI-003",
-   "categoria": "ANILLO",
-   "descripcion": "Anillo piedra",
+   "categoria": "ANILLOS",
+   "descripcion": "Piedra",
    "color": "Dorado",
    "material": "Acero",
    "proveedor": "Proveedor Demo",
@@ -100,8 +100,8 @@
   },
   {
    "codigo": "NAV-ANI-004",
-   "categoria": "ANILLO",
-   "descripcion": "Anillo doble",
+   "categoria": "ANILLOS",
+   "descripcion": "Doble",
    "color": "Plateado",
    "material": "Acero",
    "proveedor": "Proveedor Demo",
@@ -114,8 +114,8 @@
   },
   {
    "codigo": "NAV-ANI-005",
-   "categoria": "ANILLO",
-   "descripcion": "Anillo flor",
+   "categoria": "ANILLOS",
+   "descripcion": "Flor",
    "color": "Dorado",
    "material": "Acero",
    "proveedor": "Proveedor Demo",
@@ -129,7 +129,7 @@
   {
    "codigo": "NAV-ARE-001",
    "categoria": "ARETES",
-   "descripcion": "Aretes aro",
+   "descripcion": "Aro",
    "color": "Dorado",
    "material": "Acero",
    "proveedor": "Proveedor Demo",
@@ -143,7 +143,7 @@
   {
    "codigo": "NAV-ARE-002",
    "categoria": "ARETES",
-   "descripcion": "Aretes gota",
+   "descripcion": "Gota",
    "color": "Plateado",
    "material": "Acero",
    "proveedor": "Proveedor Demo",
@@ -156,8 +156,8 @@
   },
   {
    "codigo": "NAV-PUL-001",
-   "categoria": "PULSERA",
-   "descripcion": "Pulsera eslabón",
+   "categoria": "PULSERAS",
+   "descripcion": "Eslabón",
    "color": "Dorado",
    "material": "Acero",
    "proveedor": "Proveedor Demo",
@@ -171,7 +171,7 @@
   {
    "codigo": "NAV-JUE-001",
    "categoria": "JUEGO",
-   "descripcion": "Juego estrella",
+   "descripcion": "Estrella",
    "color": "Dorado",
    "material": "Acero",
    "proveedor": "Proveedor Demo",
