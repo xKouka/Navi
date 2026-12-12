@@ -17,7 +17,7 @@ const TODOS: readonly Nivel[] = ["no", "ver", "editar"];
 export const MODULOS: readonly Modulo[] = [
   { id: "hoy", nombre: "Hoy", rutas: ["/"], niveles: ["no", "ver"], grupo: "General" },
   { id: "vender", nombre: "Nueva venta", rutas: ["/vender"], niveles: ["no", "editar"], grupo: "Ventas" },
-  { id: "ventas", nombre: "Historial de ventas", rutas: ["/ventas"], niveles: TODOS, grupo: "Ventas" },
+  { id: "ventas", nombre: "Historial de ventas", rutas: ["/ventas", "/pedidos-web"], niveles: TODOS, grupo: "Ventas" },
   { id: "fiados", nombre: "Fiados y abonos", rutas: ["/fiados"], niveles: TODOS, grupo: "Ventas" },
   { id: "clientes", nombre: "Clientes", rutas: ["/clientes"], niveles: TODOS, grupo: "Ventas" },
   { id: "stock", nombre: "Stock y productos", rutas: ["/stock"], niveles: TODOS, grupo: "Inventario" },

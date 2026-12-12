@@ -15,7 +15,7 @@ export const METODOS_EN_USO: readonly Metodo[] = ["Pago móvil (Bs)", "Transfere
 export const pideCaptura = (m: Metodo | null | undefined) => m === "Pago móvil (Bs)" || m === "Transferencia (Bs)";
 export type Moneda = "Bs" | "$" | "USDT";
 
-export const CANALES = ["En persona", "WhatsApp", "Instagram", "TikTok", "Feria / bazar", "Otro"] as const;
+export const CANALES = ["En persona", "WhatsApp", "Instagram", "TikTok", "Tienda web", "Feria / bazar", "Otro"] as const;
 export const ENTREGAS = ["En persona", "Delivery", "Punto de encuentro", "MRW", "Zoom"] as const;
 export const TIPOS_GASTO = ["Bolsas", "Impresiones", "Delivery / envíos", "Publicidad", "Otro"] as const;
 /** Estos gastos ya se descuentan pieza a pieza como empaque, así que no cuentan otra vez en el cierre. */

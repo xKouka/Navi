@@ -626,3 +626,20 @@ tr.fila-dev td { background: #fbf6f4; }
   .rol-card.nuevo:hover { background: var(--paper); border-color: var(--gold); }
 }
 .btn:active:not(:disabled), .chip:active, .icon-btn:active, .metodo:active, .pedido:active, button.tile:active, .card.kpi:active { transform: translateY(0) scale(.98); }
+
+/* ---------- Pedidos web ---------- */
+.pw-lista { display: flex; flex-direction: column; gap: 14px; }
+.pw { display: flex; flex-direction: column; gap: 14px; transition: border-color .15s, box-shadow .15s; }
+.pw:hover { border-color: var(--sage-t); box-shadow: 0 6px 18px rgb(64 66 53 / 0.08); }
+.pw-num { font-size: 16px; color: var(--olive); }
+.pw-datos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.pw-datos > div { display: flex; flex-direction: column; gap: 2px; background: var(--cream); border-radius: 12px; padding: 10px 12px; font-size: 13px; min-width: 0; overflow-wrap: anywhere; }
+.pw-nota { font-style: italic; color: var(--mute); }
+.pw-items { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.pw-items li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.pw-items li > span:first-child { flex: 1; }
+.pw-aviso { display: flex; align-items: center; gap: 8px; padding: 10px 12px; margin-bottom: 12px; border-radius: 12px; background: var(--gold-t); color: var(--gold-d); font-size: 13px; }
+.pw-aviso span { flex: 1; }
+.pw-aviso button { font-weight: 700; color: var(--olive); padding: 4px 8px; border-radius: 8px; transition: background .15s; }
+.pw-aviso button:hover { background: rgb(255 255 255 / 0.6); }
+@media (max-width: 760px) { .pw-datos { grid-template-columns: 1fr; } }

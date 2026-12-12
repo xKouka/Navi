@@ -12,18 +12,31 @@ import { TasaCobro, useTasaCobro } from "@/components/TasaCobro";
 import { ResumenSheet } from "@/components/ResumenSheet";
 import { Photo, Switch } from "@/components/ui";
 import { CATEGORIAS } from "@/lib/categorias";
+import { entregaCaja, marcarPedido, METODO_CAJA, PASANDO, type PedidoWeb } from "@/lib/pedidosWeb";
 import { useStore } from "@/lib/store";
 import { plural } from "@/lib/textos";
 
 
+/** Pedido web que se está pasando a venta (viene de «Pedidos web»). */
+function leerPasando(): PedidoWeb | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = sessionStorage.getItem(PASANDO);
+    return raw ? (JSON.parse(raw) as PedidoWeb) : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function Vender() {
   const { datos, vender, aviso } = useStore();
+  const [web, setWeb] = useState<PedidoWeb | null>(leerPasando);
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<string | null>(null);
-  const [carrito, setCarrito] = useState<LineaCarrito[]>([]);
+  const [carrito, setCarrito] = useState<LineaCarrito[]>(() => (leerPasando()?.items ?? []).map((i) => ({ codigo: i.codigo, cantidad: i.cantidad })));
   const [hecha, setHecha] = useState<Venta[] | null>(null);
-  const [cliente, setCliente] = useState("");
-  const [metodo, setMetodo] = useState<Metodo>("Pago móvil (Bs)");
+  const [cliente, setCliente] = useState(() => leerPasando()?.nombre ?? "");
+  const [metodo, setMetodo] = useState<Metodo>(() => { const w = leerPasando(); return w ? METODO_CAJA[w.metodo] : "Pago móvil (Bs)"; });
   const [captura, setCaptura] = useState<Blob | null>(null);
   const tc = useTasaCobro();
   const [fiado, setFiado] = useState(false);
@@ -72,7 +85,24 @@ export default function Vender() {
     if (!listo) return;
     setGuardando(true);
     try {
-      const filas = await vender({ cliente, lineas: carrito, metodo, tasa, fiado, captura: pideCaptura(metodo) ? captura : null });
+      const filas = await vender({
+        cliente,
+        lineas: carrito,
+        metodo,
+        tasa,
+        fiado,
+        captura: pideCaptura(metodo) ? captura : null,
+        ...(web ? { canal: "Tienda web", entrega: entregaCaja(web), notas: `Pedido web ${web.numero}${web.nota ? ` · ${web.nota}` : ""}` } : {}),
+      });
+      if (web) {
+        try {
+          await marcarPedido(web.id, "Confirmado");
+        } catch {
+          aviso(`La venta se guardó, pero no se pudo marcar el pedido ${web.numero}. Cancélalo en Pedidos web.`);
+        }
+        sessionStorage.removeItem(PASANDO);
+        setWeb(null);
+      }
       setHecha(filas);
       aviso(`${fiado ? "Fiado anotado" : "Venta guardada"}: ${fmtUsd(total)} de ${cliente.trim()}`);
       setCarrito([]);
@@ -129,6 +159,26 @@ export default function Vender() {
       </div>
 
       <aside className="panel" aria-label="Venta actual">
+        {web && (
+          <div className="pw-aviso">
+            <Icon name="receipt" size={16} />
+            <span>
+              Pedido web <b>{web.numero}</b> de {web.nombre}
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                sessionStorage.removeItem(PASANDO);
+                setWeb(null);
+                setCarrito([]);
+                setCliente("");
+              }}
+              title="Dejar de pasar este pedido"
+            >
+              Quitar
+            </button>
+          </div>
+        )}
         <div className="row between">
           <h2 className="h2" style={{ fontSize: 18 }}>Venta actual</h2>
           <span className="pill">{plural(piezas, "pieza", "piezas")}</span>

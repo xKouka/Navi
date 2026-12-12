@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { RECIEN_ENTRO, useAcceso } from "@/lib/acceso";
+import { esperando, usePedidosWeb } from "@/lib/pedidosWeb";
 import { useStore } from "@/lib/store";
 import { Icon, type IconName } from "./Icon";
 import { TasaSheet } from "./TasaSheet";
@@ -16,6 +17,7 @@ const MENU: Item[] = [
   { href: "/", icon: "home", label: "Hoy" },
   { grupo: "ventas", icon: "receipt", label: "Ventas", hojas: [
     { href: "/ventas", label: "Historial de ventas" },
+    { href: "/pedidos-web", label: "Pedidos web" },
     { href: "/fiados", label: "Fiados" },
     { href: "/clientes", label: "Clientes" },
   ] },
@@ -68,6 +70,8 @@ export function Shell({ children }: { children: ReactNode }) {
   });
   const [tasa, setTasa] = useState(false);
   const nFiados = useMemo(() => fiadosDe(datos, hoy).length, [datos, hoy]);
+  const { pedidos: web } = usePedidosWeb(permitido("/pedidos-web"));
+  const nWeb = useMemo(() => (web ?? []).filter(esperando).length, [web]);
   const nReponer = useMemo(() => stockDe(datos).filter((s) => s.producto.activo && s.estado !== "OK").length, [datos]);
   const grupoDe = (p: string) => MENU.find((m) => "hojas" in m && m.hojas.some((h) => activo(p, h.href))) as { grupo: string } | undefined;
   const [abiertos, setAbiertos] = useState<Set<string>>(() => new Set(grupoDe(path)?.grupo ? [grupoDe(path)!.grupo] : []));
@@ -81,7 +85,7 @@ export function Shell({ children }: { children: ReactNode }) {
   // Como un acordeón: abrir un grupo cierra los demás, para que el menú siempre quepa en la pantalla.
   const alternar = (g: string) => setAbiertos((xs) => (xs.has(g) ? new Set() : new Set([g])));
   const contador = (href: string) =>
-    href === "/fiados" && nFiados > 0 ? <span key={href} className="count bad">{nFiados}</span> : href === "/stock" && nReponer > 0 ? <span key={href} className="count warn">{nReponer}</span> : null;
+    href === "/fiados" && nFiados > 0 ? <span key={href} className="count bad">{nFiados}</span> : href === "/stock" && nReponer > 0 ? <span key={href} className="count warn">{nReponer}</span> : href === "/pedidos-web" && nWeb > 0 ? <span key={href} className="count warn">{nWeb}</span> : null;
 
   return (
     <div className="app">
