@@ -1,5 +1,5 @@
 "use client";
-import { fmtBs, fmtNum, fmtUsd, stockDe } from "@navi/core";
+import { fmtBs, fmtNum, fmtUsd, plantillaDe, rellenar, stockDe } from "@navi/core";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Icon } from "@/components/Icon";
@@ -163,7 +163,7 @@ export default function PedidosWeb() {
                     </span>
                   </div>
                   <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
-                    <a className="btn light sm" href={waLink(p.whatsapp, `¡Hola ${p.nombre.split(" ")[0]}! Te escribimos de Navi por tu pedido ${p.numero}.`)} target="_blank" rel="noopener noreferrer">
+                    <a className="btn light sm" href={waLink(p.whatsapp, rellenar(plantillaDe(datos.ajustes, "pedidoWeb"), { nombre: p.nombre.split(" ")[0], numero: p.numero, total: `${fmtUsd(p.total)} (${fmtBs(p.total_bs)})` }))} target="_blank" rel="noopener noreferrer">
                       <Icon name="chat" size={16} /> Escribirle
                     </a>
                     {p.estado === "Esperando" && puedeAtender && (

@@ -1,7 +1,8 @@
 // Textos para mandar por WhatsApp: resumen de una compra y estado de cuenta.
 import { totalVenta } from "./calculos";
 import { fmtBs, fmtCorta, fmtUsd, nombreProducto } from "./formato";
-import type { Producto, Venta } from "./types";
+import { plantillaDe, rellenar } from "./textosWa";
+import type { Ajustes, Producto, Venta } from "./types";
 import { monedaDe, r2, sum } from "./util";
 
 const linea = (v: Venta, productos: readonly Producto[]) => {
@@ -18,8 +19,13 @@ export const compraDe = (ventas: readonly Venta[], v: Venta) =>
 /**
  * Resumen de una compra (o de un cambio) para mandárselo al cliente.
  * `falta` es lo que debe en total después de esta compra, si tiene fiado.
+ * Usa el texto de Ajustes > Textos de WhatsApp si lo cambiaron.
  */
-export function resumenCompra(filas: readonly Venta[], productos: readonly Producto[], o: { tasa: number; falta?: number }): string {
+export function resumenCompra(
+  filas: readonly Venta[],
+  productos: readonly Producto[],
+  o: { tasa: number; falta?: number; ajustes?: Pick<Ajustes, "textosWa"> | null },
+): string {
   if (!filas.length) return "";
   const v = filas[0];
   const total = r2(sum(filas, totalVenta));
@@ -28,35 +34,38 @@ export function resumenCompra(filas: readonly Venta[], productos: readonly Produ
   const metodo = filas.find((x) => x.metodo)?.metodo ?? null;
   const tasa = filas.find((x) => x.tasa)?.tasa ?? o.tasa;
   const enBs = monedaDe(metodo) === "Bs" && tasa ? ` (${fmtBs(Math.abs(total) * tasa)})` : "";
-  const partes = [
-    `¡Hola ${v.cliente.trim()}! ${hayDevolucion ? "Te dejo el resumen de tu cambio" : "Gracias por tu compra"} en Navi ✨`,
-    fmtCorta(v.fecha),
-    "",
-    ...filas.map((x) => linea(x, productos)),
-    "",
-  ];
-  if (hayDevolucion && total < 0) partes.push(`Te devolvemos ${fmtUsd(-total)}${enBs}${metodo ? ` por ${metodo}` : ""}.`);
-  else if (hayDevolucion && total === 0) partes.push("El cambio quedó parejo, no hay diferencia que pagar.");
-  else partes.push(`Total: ${fmtUsd(total)}${enBs}`);
-  if (fiado) partes.push(o.falta && o.falta > 0 ? `Quedó fiado. En total te faltan ${fmtUsd(o.falta)}.` : "Quedó fiado.");
-  else if (metodo && total > 0) partes.push(`Pagado con ${metodo}.`);
-  partes.push("", "¡Gracias por elegirnos! 💛");
-  return partes.join("\n");
+  const pago = fiado
+    ? o.falta && o.falta > 0
+      ? `Quedó fiado. En total te faltan ${fmtUsd(o.falta)}.`
+      : "Quedó fiado."
+    : metodo && total > 0
+      ? `Pagado con ${metodo}.`
+      : "";
+  const valores = { cliente: v.cliente.trim(), fecha: fmtCorta(v.fecha), piezas: filas.map((x) => linea(x, productos)).join("\n"), pago };
+  if (!hayDevolucion) return rellenar(plantillaDe(o.ajustes, "resumenCompra"), { ...valores, total: `${fmtUsd(total)}${enBs}` });
+  const diferencia =
+    total < 0
+      ? `Te devolvemos ${fmtUsd(-total)}${enBs}${metodo ? ` por ${metodo}` : ""}.`
+      : total === 0
+        ? "El cambio quedó parejo, no hay diferencia que pagar."
+        : `Total: ${fmtUsd(total)}${enBs}`;
+  return rellenar(plantillaDe(o.ajustes, "resumenCambio"), { ...valores, diferencia });
 }
+
+/** Lo que falta, en $ y en Bs a la tasa de hoy. */
+export const textoFalta = (falta: number, tasa: number) => `${fmtUsd(falta)}${tasa ? ` (${fmtBs(falta * tasa)} a la tasa BCV de hoy)` : ""}`;
 
 /** Estado de cuenta de un fiado, con lo que se llevó y lo que abonó. */
 export function resumenCuenta(
   d: { cliente: string; ventas: readonly Venta[]; abonado: number; falta: number },
   productos: readonly Producto[],
   tasa: number,
+  ajustes?: Pick<Ajustes, "textosWa"> | null,
 ): string {
-  return [
-    `Hola ${d.cliente}, ¿cómo estás? Te escribo de Navi con tu cuenta:`,
-    "",
-    ...[...d.ventas].sort((a, b) => a.fecha.localeCompare(b.fecha)).map((v) => `${fmtCorta(v.fecha)} ${linea(v, productos)}`),
-    ...(d.abonado > 0 ? ["", `Abonado: ${fmtUsd(d.abonado)}`] : []),
-    "",
-    `Te faltan ${fmtUsd(d.falta)}${tasa ? ` (${fmtBs(d.falta * tasa)} a la tasa BCV de hoy)` : ""}.`,
-    "Cuando puedas me avisas. ¡Gracias!",
-  ].join("\n");
+  return rellenar(plantillaDe(ajustes, "estadoCuenta"), {
+    cliente: d.cliente,
+    piezas: [...d.ventas].sort((a, b) => a.fecha.localeCompare(b.fecha)).map((v) => `${fmtCorta(v.fecha)} ${linea(v, productos)}`).join("\n"),
+    abonado: d.abonado > 0 ? fmtUsd(d.abonado) : "",
+    falta: textoFalta(d.falta, tasa),
+  });
 }

@@ -1,5 +1,6 @@
 "use client";
 import {
+  plantillaDe, rellenar,
   fmtBs, fmtCorta, fmtNum, fmtUsd, nombreProducto, r2, stockDe, sum, type Moneda, type Producto, parseMonto } from "@navi/core";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -89,15 +90,14 @@ export function PedidoEditor({ id }: { id?: string }) {
   });
   const listo = piezas > 0 && !costosMal && !!proveedor && (pagadoEn !== "Bs" || tasaN > 0);
 
-  const textoWa =
-    `Hola, buenas. Quiero hacer un pedido para Navi:\n` +
-    lineas
+  const textoWa = rellenar(plantillaDe(datos.ajustes, "pedidoProveedor"), {
+    piezas: lineas
       .map((l) => {
         const p = datos.productos.find((x) => x.codigo === l.codigo)!;
         return `- ${l.cantidad} x ${nombreProducto(p)} (${p.color}, ${p.material})`;
       })
-      .join("\n") +
-    `\n\n¿Me confirman disponibilidad y el total? Gracias.`;
+      .join("\n"),
+  });
 
   async function guardar() {
     if (!listo) return;

@@ -110,6 +110,7 @@ const desde = {
   ajustes: (r: Record<string, unknown>): Ajustes => ({
     tasaHoy: Number(r.tasa_hoy), tasaFecha: (r.tasa_fecha as string) || null, tasaFuente: r.tasa_fuente === "manual" ? "manual" : "bcv", crec: Number(r.crec), sueldo: Number(r.sueldo), colchon: Number(r.colchon),
     personas: Number(r.personas), stockMin: Number(r.stock_min), bolsa: Number(r.bolsa), impresion: Number(r.impresion),
+    textosWa: (r.textos_wa as Ajustes["textosWa"]) ?? {},
   }),
 };
 
@@ -211,7 +212,7 @@ export function repoSupabase(sb: SupabaseClient): Repo {
           const a = c.valor;
           const { error } = await sb.from("ajustes").update({
             tasa_hoy: a.tasaHoy, tasa_fecha: a.tasaFecha || null, tasa_fuente: a.tasaFuente ?? "bcv", crec: a.crec, sueldo: a.sueldo, colchon: a.colchon, personas: a.personas,
-            stock_min: a.stockMin, bolsa: a.bolsa, impresion: a.impresion, actualizado_el: new Date().toISOString(),
+            stock_min: a.stockMin, bolsa: a.bolsa, impresion: a.impresion, textos_wa: a.textosWa ?? {}, actualizado_el: new Date().toISOString(),
           }).eq("id", 1);
           if (error) throw error;
         } else if (c.tipo === "borrar") {

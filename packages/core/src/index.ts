@@ -8,3 +8,4 @@ export * from "./acceso";
 export * from "./devoluciones";
 export * from "./reportes";
 export * from "./resumen";
+export * from "./textosWa";

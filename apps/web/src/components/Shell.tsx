@@ -33,6 +33,7 @@ const MENU: Item[] = [
   { href: "/reportes", icon: "chart", label: "Reportes" },
   { grupo: "ajustes", icon: "gear", label: "Ajustes", hojas: [
     { href: "/ajustes", label: "Ajustes generales" },
+    { href: "/textos", label: "Textos de WhatsApp" },
     { href: "/usuarios", label: "Usuarios y permisos" },
   ] },
 ];

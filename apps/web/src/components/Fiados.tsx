@@ -1,6 +1,6 @@
 "use client";
 import {
-  METODOS_EN_USO, antiguedad, pideCaptura, fiadosDe, fmtBs, fmtCorta, fmtDiaMes, fmtNum, fmtUsd, monedaDe, nombreMes, nombreProducto, resumenCuenta, sum, totalVenta,
+  METODOS_EN_USO, antiguedad, pideCaptura, fiadosDe, fmtBs, fmtCorta, fmtDiaMes, fmtNum, fmtUsd, monedaDe, nombreMes, nombreProducto, plantillaDe, rellenar, resumenCuenta, sum, totalVenta,
   type DeudaClienta, type Metodo, parseMonto } from "@navi/core";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -116,8 +116,8 @@ function Ficha({ cliente, deuda }: { cliente: string; deuda: DeudaClienta | null
   const prod = (codigo: string) => datos.productos.find((p) => p.codigo === codigo);
   const pct = deuda && deuda.total ? Math.min(100, (deuda.abonado / deuda.total) * 100) : 0;
   const msg = deuda
-    ? resumenCuenta(deuda, datos.productos, tasa)
-    : `Hola ${cliente}, ¿cómo estás? Te escribo de Navi.`;
+    ? resumenCuenta(deuda, datos.productos, tasa, datos.ajustes)
+    : rellenar(plantillaDe(datos.ajustes, "saludoCliente"), { cliente });
 
   return (
     <section className="card" style={{ padding: 24 }} aria-label={`Ficha de ${cliente}`}>

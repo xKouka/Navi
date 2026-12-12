@@ -26,7 +26,7 @@ export const MODULOS: readonly Modulo[] = [
   { id: "cuentas", nombre: "Cuentas 50/30/20", rutas: ["/cuentas"], niveles: ["no", "ver"], grupo: "Dinero" },
   { id: "gastos", nombre: "Gastos", rutas: ["/gastos"], niveles: TODOS, grupo: "Dinero" },
   { id: "reportes", nombre: "Reportes", rutas: ["/reportes"], niveles: ["no", "ver"], grupo: "Dinero" },
-  { id: "ajustes", nombre: "Ajustes y tasa", rutas: ["/ajustes"], niveles: ["no", "editar"], grupo: "Ajustes" },
+  { id: "ajustes", nombre: "Ajustes y tasa", rutas: ["/ajustes", "/textos"], niveles: ["no", "editar"], grupo: "Ajustes" },
 ];
 
 export type Permisos = Record<string, Nivel>;

@@ -166,6 +166,8 @@ export interface Ajustes {
   stockMin: number;
   bolsa: number;
   impresion: number;
+  /** Textos de WhatsApp cambiados en Ajustes (los que faltan usan el original). */
+  textosWa?: Partial<Record<import("./textosWa").ClaveTexto, string>>;
 }
 
 export interface Datos {

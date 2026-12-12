@@ -12,7 +12,7 @@ export function ResumenSheet({ filas, titulo, onClose }: { filas: Venta[]; titul
   const ficha = datos.clientes.find((c) => c.nombre.trim().toLowerCase() === nombre.toLowerCase());
   const [tel, setTel] = useState(ficha?.telefono ?? "");
   const falta = fiadosDe(datos, hoy).find((d) => d.cliente.toLowerCase() === nombre.toLowerCase())?.falta;
-  const texto = resumenCompra(filas, datos.productos, { tasa: datos.ajustes.tasaHoy, falta });
+  const texto = resumenCompra(filas, datos.productos, { tasa: datos.ajustes.tasaHoy, falta, ajustes: datos.ajustes });
   const telNuevo = tel.trim() && tel.trim() !== (ficha?.telefono ?? "");
 
   async function abrir() {
