@@ -577,3 +577,52 @@ tr.fila-dev td { background: #fbf6f4; }
   .panel .total-box .usd { font-size: 26px; }
   .panel .btn.lg { height: 50px; }
 }
+
+/* ===== Hover: todo lo que se puede tocar se nota al pasar el mouse ===== */
+.btn, .chip, .icon-btn, .wa-btn, .metodo, .tile, .pedido, .card.kpi, .side-tasa, .btn-nueva,
+.stepper button, .segmented button, .nivel button, .switch, .select-btn, .link-btn, .link-gold,
+.todo, .pag, .prod, .quien-btn, .rol-card, .captura, .picker-x, .table tr.clic td, .select-lista li, .picker-list li {
+  transition: background-color .15s, border-color .15s, color .15s, box-shadow .15s, transform .15s, filter .15s;
+}
+.table tr.clic { cursor: pointer; }
+@media (hover: hover) {
+  /* Botones */
+  .btn:hover:not(:disabled):not(.disabled) { background: var(--olive-3); box-shadow: 0 6px 16px rgb(64 66 53 / .22); }
+  .btn.light:hover:not(:disabled):not(.disabled) { background: var(--cream); border-color: var(--sage); box-shadow: none; }
+  .btn.gold:hover:not(:disabled):not(.disabled) { background: #c49f2a; box-shadow: 0 6px 16px rgb(211 175 55 / .35); }
+  .icon-btn:hover:not(:disabled) { background: var(--cream); border-color: var(--sage); }
+  .wa-btn:hover { background: #d4d8c8; }
+  .btn-nueva:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .link-btn:hover { color: var(--olive); }
+  .link-gold:hover { color: var(--olive); }
+
+  /* Filtros y opciones */
+  .chip:hover:not(:disabled):not([aria-pressed="true"]) { background: var(--cream); border-color: var(--sage); }
+  .chip[aria-pressed="true"]:hover { background: var(--olive-3); }
+  .metodo:hover:not([aria-pressed="true"]) { background: var(--cream); border-color: var(--sage); }
+  .metodo[aria-pressed="true"]:hover { background: var(--olive-3); }
+  .segmented button:hover:not([aria-pressed="true"]):not(:disabled) { color: var(--olive); background: rgb(255 255 255 / .55); }
+  .nivel button:hover:not([aria-checked="true"]) { background: var(--cream); color: var(--olive); }
+  .switch:hover { box-shadow: 0 0 0 3px var(--sage-t); }
+  .stepper button:hover:not(:disabled) { background: var(--sage-t); }
+  .stepper button.plus:hover:not(:disabled) { background: var(--olive-3); }
+  .select-btn:hover:not(.abierto) { border-color: var(--sage); }
+  .select-lista li:hover:not([aria-selected="true"]) { background: var(--cream); }
+  .picker-list li:hover { background: var(--cream); }
+
+  /* Tarjetas y filas que abren algo */
+  .card.kpi:hover, button.tile:hover { border-color: var(--sage); transform: translateY(-1px); box-shadow: 0 8px 20px rgb(64 66 53 / .08); }
+  button.tile:hover { box-shadow: 0 8px 20px rgb(64 66 53 / .10), inset 0 0 0 1px currentColor; }
+  .pedido:hover { background: var(--olive-3); transform: translateY(-1px); box-shadow: 0 8px 20px rgb(64 66 53 / .18); }
+  .pedido:hover .go { transform: translateX(2px); }
+  .pedido .go { transition: transform .15s; }
+  .side-tasa:hover { background: var(--olive-2); }
+  .todo { border-radius: 12px; }
+  .todo:hover { background: var(--cream); box-shadow: -8px 0 0 var(--cream), 8px 0 0 var(--cream); }
+  a.grow:hover strong, a.grow:hover .bold, a.row:hover .bold { text-decoration: underline; }
+  .table tr.clic:hover td { background: var(--cream); }
+  .table tr.clic:hover td:first-child { box-shadow: -8px 0 0 var(--cream); }
+  .table tr.clic:hover td:last-child { box-shadow: 8px 0 0 var(--cream); }
+  .rol-card.nuevo:hover { background: var(--paper); border-color: var(--gold); }
+}
+.btn:active:not(:disabled), .chip:active, .icon-btn:active, .metodo:active, .pedido:active, button.tile:active, .card.kpi:active { transform: translateY(0) scale(.98); }

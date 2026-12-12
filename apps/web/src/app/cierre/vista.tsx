@@ -72,8 +72,8 @@ function CierreSemana({ semana, irA }: { semana: string; irA: (s: string) => voi
     <>
       <TopBar title="Cierre de semana" sub={fmtSemana(semana) + (actual ? ". Semana en curso." : "")}>
         <div className="row" style={{ gap: 8, marginTop: 4 }}>
-          <button className="icon-btn" onClick={() => irA(addDays(semana, -7))} aria-label="Semana anterior"><Icon name="left" size={20} /></button>
-          <button className="icon-btn" onClick={() => irA(addDays(semana, 7))} disabled={actual} aria-label="Semana siguiente" style={actual ? { opacity: 0.4 } : undefined}><Icon name="right" size={20} /></button>
+          <button className="icon-btn" onClick={() => irA(addDays(semana, -7))} aria-label="Semana anterior" title="Semana anterior"><Icon name="left" size={20} /></button>
+          <button className="icon-btn" onClick={() => irA(addDays(semana, 7))} disabled={actual} aria-label="Semana siguiente" title="Semana siguiente" style={actual ? { opacity: 0.4 } : undefined}><Icon name="right" size={20} /></button>
           {puedeEditar && <button className="btn sm" style={{ marginLeft: 8 }} onClick={guardar}>
             <Icon name="check" size={16} stroke={2.4} />
             {guardado.cerradoEl ? "Guardar cambios" : "Guardar cierre"}
@@ -197,7 +197,7 @@ function CierreSemana({ semana, irA }: { semana: string; irA: (s: string) => voi
             <thead><tr><th>Semana</th><th className="r">Ventas</th><th className="r">Ganancia</th><th>Caja</th><th /></tr></thead>
             <tbody>
               {anteriores.map((w) => (
-                <tr key={w.semana} style={{ cursor: "pointer" }} onClick={() => irA(w.semana)}>
+                <tr key={w.semana} className="clic" onClick={() => irA(w.semana)} title="Ver esta semana">
                   <td className="bold">{fmtSemanaCorta(w.semana)}</td>
                   <td className="r num">{fmtUsd(w.ventasCobradas)}</td>
                   <td className="r num">{fmtUsd(w.ganancia)}</td>

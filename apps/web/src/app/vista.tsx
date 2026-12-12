@@ -168,7 +168,7 @@ export default function Hoy() {
               </Link>
               <Hace dias={f.dias} />
               <span className="xbold num" style={{ width: 70, textAlign: "right" }} title={fmtBs(f.falta * datos.ajustes.tasaHoy)}>{fmtUsd(f.falta)}</span>
-              <a className="wa-btn" href={waLink(datos.clientes.find((c) => c.nombre === f.cliente)?.telefono ?? null, mensajeCobro(f, datos.ajustes.tasaHoy))} target="_blank" rel="noreferrer" aria-label={`Escribirle a ${f.cliente}`}>
+              <a className="wa-btn" href={waLink(datos.clientes.find((c) => c.nombre === f.cliente)?.telefono ?? null, mensajeCobro(f, datos.ajustes.tasaHoy))} target="_blank" rel="noreferrer" aria-label={`Escribirle a ${f.cliente}`} title={`Escribirle a ${f.cliente}`}>
                 <Icon name="chat" size={18} stroke={2} />
               </a>
             </div>

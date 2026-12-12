@@ -96,7 +96,7 @@ export default function Clientes() {
           </thead>
           <tbody ref={tbodyRef}>
             {pags.visibles.map((c) => (
-              <tr key={c.cliente.nombre} onClick={() => setAbierta(c)} style={{ cursor: "pointer" }} title="Ver y editar">
+              <tr key={c.cliente.nombre} className="clic" onClick={() => setAbierta(c)} title="Ver y editar">
                 <td>
                   <div className="row" style={{ gap: 10 }}>
                     <Avatar nombre={c.cliente.nombre} tono={c.debe > 0 ? "warn" : "ok"} size="sm" />

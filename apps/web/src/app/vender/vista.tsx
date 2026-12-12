@@ -109,7 +109,7 @@ export default function Vender() {
             const off = s.stock <= 0;
             const lleno = n >= s.stock;
             return (
-              <button key={p.codigo} className={`prod${n ? " sel" : ""}${off ? " off" : ""}`} disabled={off} onClick={() => poner(p.codigo, n + 1)} aria-label={`${nombreProducto(p)}, ${fmtUsd(p.precio)}${off ? ", agotado" : ""}`}>
+              <button key={p.codigo} className={`prod${n ? " sel" : ""}${off ? " off" : ""}`} disabled={off} onClick={() => poner(p.codigo, n + 1)} aria-label={`${nombreProducto(p)}, ${fmtUsd(p.precio)}${off ? ", agotado" : ""}`} title={`${nombreProducto(p)}, ${fmtUsd(p.precio)}${off ? ", agotado" : ""}`}>
                 <div className="ph"><Photo p={p} size="100%" dim={off} radius={14} /></div>
                 <span className="nm">{nombreProducto(p)}</span>
                 <span className="pr num">{fmtUsd(p.precio)}</span>
@@ -148,9 +148,9 @@ export default function Vender() {
                     <div className="small muted num">{fmtUsd(p.precio)}</div>
                   </div>
                   <div className="stepper">
-                    <button onClick={() => poner(l.codigo, l.cantidad - 1)} aria-label="Quitar una"><Icon name="minus" size={16} stroke={2.2} /></button>
+                    <button onClick={() => poner(l.codigo, l.cantidad - 1)} aria-label="Quitar una" title="Quitar una"><Icon name="minus" size={16} stroke={2.2} /></button>
                     <span className="num">{l.cantidad}</span>
-                    <button className="plus" onClick={() => poner(l.codigo, l.cantidad + 1)} disabled={l.cantidad >= max} aria-label="Añadir una"><Icon name="plus" size={16} stroke={2.2} /></button>
+                    <button className="plus" onClick={() => poner(l.codigo, l.cantidad + 1)} disabled={l.cantidad >= max} aria-label="Añadir una" title="Añadir una"><Icon name="plus" size={16} stroke={2.2} /></button>
                   </div>
                 </div>
               );

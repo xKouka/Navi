@@ -106,9 +106,9 @@ export function DevolucionSheet({ venta, onClose, onHecho }: { venta: Venta; onC
               <div className="tiny muted">Vuelven al stock.</div>
             </div>
             <div className="stepper">
-              <button type="button" onClick={() => setCant((n) => Math.max(1, n - 1))} disabled={cant <= 1} aria-label="Una menos"><Icon name="minus" size={16} stroke={2.2} /></button>
+              <button type="button" onClick={() => setCant((n) => Math.max(1, n - 1))} disabled={cant <= 1} aria-label="Una menos" title="Una menos"><Icon name="minus" size={16} stroke={2.2} /></button>
               <span className="num">{cant}</span>
-              <button type="button" className="plus" onClick={() => setCant((n) => Math.min(max, n + 1))} disabled={cant >= max} aria-label="Una más"><Icon name="plus" size={16} stroke={2.2} /></button>
+              <button type="button" className="plus" onClick={() => setCant((n) => Math.min(max, n + 1))} disabled={cant >= max} aria-label="Una más" title="Una más"><Icon name="plus" size={16} stroke={2.2} /></button>
             </div>
           </div>
 
@@ -133,9 +133,9 @@ export function DevolucionSheet({ venta, onClose, onHecho }: { venta: Venta; onC
                         <button type="button" className="btn light sm" onClick={() => poner(x.codigo, 1)}><Icon name="plus" size={14} stroke={2.4} />Añadir</button>
                       ) : (
                         <div className="stepper">
-                          <button type="button" onClick={() => poner(x.codigo, n - 1)} aria-label="Quitar una"><Icon name="minus" size={16} stroke={2.2} /></button>
+                          <button type="button" onClick={() => poner(x.codigo, n - 1)} aria-label="Quitar una" title="Quitar una"><Icon name="minus" size={16} stroke={2.2} /></button>
                           <span className="num">{n}</span>
-                          <button type="button" className="plus" onClick={() => poner(x.codigo, n + 1)} disabled={n >= (stock.get(x.codigo) ?? 0)} aria-label="Añadir una"><Icon name="plus" size={16} stroke={2.2} /></button>
+                          <button type="button" className="plus" onClick={() => poner(x.codigo, n + 1)} disabled={n >= (stock.get(x.codigo) ?? 0)} aria-label="Añadir una" title="Añadir una"><Icon name="plus" size={16} stroke={2.2} /></button>
                         </div>
                       )}
                     </div>

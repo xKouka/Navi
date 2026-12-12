@@ -107,7 +107,7 @@ export function Select({
         aria-haspopup="listbox"
         aria-expanded={abierto}
         aria-controls={abierto ? id : undefined}
-        aria-label={ariaLabel}
+        aria-label={ariaLabel} title={ariaLabel}
         onClick={() => (abierto ? cerrar() : abrir())}
         onKeyDown={teclas}
       >

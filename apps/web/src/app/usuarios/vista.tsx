@@ -53,7 +53,7 @@ export default function Usuarios() {
                     <div className="row" style={{ gap: 6, justifyContent: "flex-end" }}>
                       <button className="btn light sm" onClick={() => setEditar(u)}>Editar</button>
                       {u.id !== usuario?.id && u.email !== CORREO_ADMIN && (
-                        <button className="icon-btn" style={{ width: 34, height: 34 }} onClick={() => setBorrar(u)} aria-label={`Borrar a ${u.nombre}`}><Icon name="trash" size={16} /></button>
+                        <button className="icon-btn" style={{ width: 34, height: 34 }} onClick={() => setBorrar(u)} aria-label={`Borrar a ${u.nombre}`} title={`Borrar a ${u.nombre}`}><Icon name="trash" size={16} /></button>
                       )}
                     </div>
                   </td>

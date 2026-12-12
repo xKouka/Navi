@@ -68,7 +68,7 @@ export function Sheet({ title, onClose, children, ancho }: { title: string; onCl
       <div className="sheet" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} style={ancho ? { maxWidth: ancho } : undefined}>
         <div className="sheet-head">
           <h2 className="h2 grow" style={{ fontSize: 20 }}>{title}</h2>
-          <button className="icon-btn" onClick={onClose} aria-label="Cerrar">
+          <button className="icon-btn" onClick={onClose} aria-label="Cerrar" title="Cerrar">
             <Icon name="close" size={20} />
           </button>
         </div>
@@ -79,7 +79,7 @@ export function Sheet({ title, onClose, children, ancho }: { title: string; onCl
 }
 
 export function Switch({ on, onChange, label }: { on: boolean; onChange: (v: boolean) => void; label: string }) {
-  return <button role="switch" aria-checked={on} aria-label={label} className="switch" onClick={() => onChange(!on)} />;
+  return <button role="switch" aria-checked={on} aria-label={label} title={label} className="switch" onClick={() => onChange(!on)} />;
 }
 
 /** Enlace de WhatsApp. Sin número, abre WhatsApp para elegir el contacto. */

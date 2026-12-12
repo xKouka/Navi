@@ -83,13 +83,13 @@ export function Paginador({ pagina, total, cantidad, porPagina, irA, nombre = ["
       </span>
       {total > 1 && (
         <div className="pags">
-          <button className="pag" onClick={() => irA(pagina - 1)} disabled={pagina === 0} aria-label="Página anterior"><Icon name="left" size={18} stroke={2.2} /></button>
+          <button className="pag" onClick={() => irA(pagina - 1)} disabled={pagina === 0} aria-label="Página anterior" title="Página anterior"><Icon name="left" size={18} stroke={2.2} /></button>
           {numeros(pagina, total).map((n, i) =>
             n === "…" ? <span key={`e${i}`} className="pag-gap">…</span> : (
               <button key={n} className="pag" aria-current={n === pagina ? "page" : undefined} onClick={() => irA(n)}>{n + 1}</button>
             ),
           )}
-          <button className="pag" onClick={() => irA(pagina + 1)} disabled={pagina === total - 1} aria-label="Página siguiente"><Icon name="right" size={18} stroke={2.2} /></button>
+          <button className="pag" onClick={() => irA(pagina + 1)} disabled={pagina === total - 1} aria-label="Página siguiente" title="Página siguiente"><Icon name="right" size={18} stroke={2.2} /></button>
         </div>
       )}
     </nav>

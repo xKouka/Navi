@@ -97,7 +97,7 @@ export default function Stock() {
           </thead>
           <tbody ref={tbodyRef}>
             {pags.visibles.map((s) => (
-              <tr key={s.producto.codigo} onClick={puedeEditar ? () => setEditar(s.producto) : undefined} style={puedeEditar ? { cursor: "pointer" } : undefined} title={puedeEditar ? "Editar" : undefined}>
+              <tr key={s.producto.codigo} className={puedeEditar ? "clic" : undefined} onClick={puedeEditar ? () => setEditar(s.producto) : undefined} title={puedeEditar ? "Editar" : undefined}>
                 <td>
                   <div className="row">
                     <Photo p={s.producto} size={44} radius={10} dim={s.stock <= 0} />

@@ -62,7 +62,7 @@ export function ClientaPicker({ value, onChange }: { value: string; onChange: (v
           }}
         />
         {value && (
-          <button type="button" className="picker-x" onClick={() => { onChange(""); setOpen(true); }} aria-label="Borrar cliente">
+          <button type="button" className="picker-x" onClick={() => { onChange(""); setOpen(true); }} aria-label="Borrar cliente" title="Borrar cliente">
             <Icon name="close" size={16} stroke={2.2} />
           </button>
         )}

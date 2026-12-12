@@ -56,7 +56,7 @@ export function ProductoSheet({ producto, onClose, onGuardado, stockInicialCero 
           onDragLeave={() => setArrastre(false)}
           onDrop={(e) => { e.preventDefault(); setArrastre(false); cargarFoto(e.dataTransfer.files[0]); }}
         >
-          <button type="button" className="foto-prev" onClick={() => archivo.current?.click()} aria-label={p.foto ? "Cambiar foto" : "Subir foto"}>
+          <button type="button" className="foto-prev" onClick={() => archivo.current?.click()} aria-label={p.foto ? "Cambiar foto" : "Subir foto"} title={p.foto ? "Cambiar foto" : "Subir foto"}>
             <Photo p={p} size={104} radius={16} />
           </button>
           <div className="grow">

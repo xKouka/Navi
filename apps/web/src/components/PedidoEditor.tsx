@@ -129,7 +129,7 @@ export function PedidoEditor({ id }: { id?: string }) {
     <div className="vender">
       <div>
         <div className="row" style={{ gap: 12 }}>
-          <Link href="/compras" className="icon-btn" aria-label="Volver a compras"><Icon name="left" size={20} /></Link>
+          <Link href="/compras" className="icon-btn" aria-label="Volver a compras" title="Volver a compras"><Icon name="left" size={20} /></Link>
           <div className="grow">
             <h1 className="h1">{existente ? `Pedido del ${fmtCorta(existente.fecha)}` : "Nuevo pedido"}</h1>
             <p className="sub">Toca las piezas que vas a pedir. Cada toque suma una.</p>
@@ -151,7 +151,7 @@ export function PedidoEditor({ id }: { id?: string }) {
             const s = stock.get(p.codigo)!;
             const n = cant(p.codigo);
             return (
-              <button key={p.codigo} className={`prod${n ? " sel" : ""}`} onClick={() => poner(p, n + 1)} aria-label={`${nombreProducto(p)}, costo ${fmtUsd(p.costo)}`}>
+              <button key={p.codigo} className={`prod${n ? " sel" : ""}`} onClick={() => poner(p, n + 1)} aria-label={`${nombreProducto(p)}, costo ${fmtUsd(p.costo)}`} title={`${nombreProducto(p)}, costo ${fmtUsd(p.costo)}`}>
                 <div className="ph"><Photo p={p} size="100%" radius={14} /></div>
                 <span className="nm">{nombreProducto(p)}</span>
                 <span className="pr num">{fmtUsd(p.costo)} <small className="muted" style={{ fontWeight: 500, fontSize: 11 }}>costo</small></span>
@@ -191,9 +191,9 @@ export function PedidoEditor({ id }: { id?: string }) {
                     </label>
                   </div>
                   <div className="stepper">
-                    <button onClick={() => poner(p, l.cantidad - 1)} aria-label="Quitar una"><Icon name="minus" size={16} stroke={2.2} /></button>
+                    <button onClick={() => poner(p, l.cantidad - 1)} aria-label="Quitar una" title="Quitar una"><Icon name="minus" size={16} stroke={2.2} /></button>
                     <span className="num">{l.cantidad}</span>
-                    <button className="plus" onClick={() => poner(p, l.cantidad + 1)} aria-label="Añadir una"><Icon name="plus" size={16} stroke={2.2} /></button>
+                    <button className="plus" onClick={() => poner(p, l.cantidad + 1)} aria-label="Añadir una" title="Añadir una"><Icon name="plus" size={16} stroke={2.2} /></button>
                   </div>
                 </div>
               );

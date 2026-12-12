@@ -162,9 +162,9 @@ export function Entrar() {
             <p className={`tiny ${error ? "clay" : "muted"}`} style={{ minHeight: 16, margin: "8px 0 0" }}>{error || " "}</p>
             <div className="pinpad mt8">
               {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => <button key={d} onClick={() => tecla(d)} disabled={bloqueado}>{d}</button>)}
-              <button onClick={() => setPin((p) => p.slice(0, -1))} aria-label="Borrar"><Icon name="left" size={20} stroke={2.2} /></button>
+              <button onClick={() => setPin((p) => p.slice(0, -1))} aria-label="Borrar" title="Borrar"><Icon name="left" size={20} stroke={2.2} /></button>
               <button onClick={() => tecla("0")} disabled={bloqueado}>0</button>
-              <button className="ok" onClick={() => probar(pin)} disabled={!pinValido(pin) || bloqueado} aria-label="Entrar"><Icon name="check" size={22} stroke={2.4} /></button>
+              <button className="ok" onClick={() => probar(pin)} disabled={!pinValido(pin) || bloqueado} aria-label="Entrar" title="Entrar"><Icon name="check" size={22} stroke={2.4} /></button>
             </div>
             {activos.length > 1 && <button className="link-gold mt16" onClick={() => { setSel(null); setPin(""); setError(""); }}>No soy {sel.nombre}</button>}
           </>
